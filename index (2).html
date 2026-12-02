@@ -1,0 +1,590 @@
+
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tủ sách Hồ Chí Minh | Trường Tiểu học Lê Hồng Phong</title>
+  <meta name="description" content="Tủ sách điện tử Hồ Chí Minh - Trường Tiểu học Lê Hồng Phong">
+
+  <style>
+    :root {
+      --red: #b91620;
+      --gold: #f5cc48;
+      --ink: #302116;
+      --shelf: #75420e;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      color: #292929;
+      background: #f6f3ed;
+    }
+
+    .hero {
+      padding: 40px 18px 32px;
+      text-align: center;
+      color: white;
+      background: linear-gradient(120deg, #9e1018, #ed2929, #a40f18);
+      border-bottom: 8px solid var(--gold);
+    }
+
+    .school {
+      font-size: clamp(13px, 2vw, 18px);
+      font-weight: bold;
+      line-height: 1.7;
+    }
+
+    h1 {
+      margin: 12px 0 10px;
+      padding: 0;
+      font-size: clamp(26px, 3.5vw, 42px);
+      line-height: 1.4;
+      overflow-wrap: anywhere;
+    }
+
+    .subtitle {
+      color: #ffe477;
+      font-size: clamp(20px, 3vw, 34px);
+      font-weight: 800;
+    }
+
+    .intro {
+      max-width: 900px;
+      margin: auto;
+      padding: 25px 18px 12px;
+      text-align: center;
+    }
+
+    .intro h2 { color: #9e1018; }
+
+    .intro p {
+      line-height: 1.7;
+      color: #555;
+    }
+
+    .navigation {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 10px 16px 22px;
+    }
+
+    .navigation a {
+      padding: 11px 17px;
+      background: #b91620;
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+      border-radius: 5px;
+    }
+
+    .navigation a:hover { background: #821019; }
+
+    .section {
+      max-width: 1500px;
+      margin: 10px auto 35px;
+      padding: 0 18px;
+      scroll-margin-top: 15px;
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding: 15px 18px;
+      color: white;
+      background: #b91620;
+      border-bottom: 4px solid var(--gold);
+    }
+
+    .section-heading h2 {
+      margin: 0;
+      font-size: clamp(18px, 2.5vw, 25px);
+    }
+
+    .shelf {
+      padding: 16px 12px 12px;
+      background: #211507;
+      border: 8px solid #a66a1d;
+      box-shadow: 0 5px 12px #0002;
+    }
+
+    .books {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .book {
+      min-width: 0;
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      background: white;
+      border: 1px solid #c8b79d;
+      border-radius: 3px;
+    }
+
+    .cover {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 12px;
+      color: #8d1515;
+      background: #f4e6b8;
+      border: 1px solid #d4c6b4;
+    }
+
+    .cover img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .placeholder {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      height: 100%;
+      width: 100%;
+      font-family: Georgia, serif;
+    }
+
+    .placeholder .small {
+      font: bold 10px/1.4 Arial, sans-serif;
+    }
+
+    .placeholder .title {
+      font-size: clamp(15px, 1.5vw, 21px);
+      font-weight: bold;
+      line-height: 1.3;
+    }
+
+    .placeholder .seal {
+      font-size: 28px;
+      color: #b52320;
+    }
+
+    .pink { background: #f7c8d7; }
+    .green { background: #73a947; color: white; }
+    .blue { background: #9dd9ec; }
+    .purple { background: #b8a4d6; }
+    .orange { background: #f6c76e; }
+    .cream { background: #f3edc8; }
+
+    .book h3 {
+      font-size: 15px;
+      text-align: center;
+      line-height: 1.45;
+      min-height: 44px;
+      margin: 11px 2px;
+    }
+
+    .read {
+      display: block;
+      margin-top: auto;
+      padding: 10px 5px;
+      text-align: center;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: bold;
+      color: white;
+      background: #b91620;
+      border-radius: 3px;
+    }
+
+    .read:hover { background: #851019; }
+
+    .read.disabled {
+      background: #858585;
+      cursor: default;
+    }
+
+    .more {
+      display: block;
+      margin: 18px auto 2px;
+      padding: 11px 22px;
+      color: #fff;
+      background: #b91620;
+      border: 0;
+      border-radius: 4px;
+      font-size: 15px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .more:hover { background: #851019; }
+
+    .note {
+      max-width: 1000px;
+      margin: 0 auto 25px;
+      padding: 0 18px;
+      text-align: center;
+      font-size: 13px;
+      line-height: 1.7;
+      color: #666;
+    }
+
+    footer {
+      padding: 22px 12px;
+      text-align: center;
+      color: #666;
+      background: white;
+      border-top: 1px solid #ddd;
+      line-height: 1.7;
+    }
+
+    @media (max-width: 1100px) {
+      .books { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 750px) {
+      .books { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .shelf { padding: 10px 7px; border-width: 6px; }
+    }
+
+    @media (max-width: 500px) {
+      .books { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+      .section { padding: 0 10px; }
+      .book { padding: 6px; }
+      .book h3 { font-size: 13px; }
+      .read { font-size: 12px; }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="hero">
+    <div class="school">
+      ỦY BAN NHÂN DÂN PHƯỜNG ĐIỆN BÀN ĐÔNG<br>
+      TRƯỜNG TIỂU HỌC LÊ HỒNG PHONG
+    </div>
+    <h1>TỦ SÁCH ĐIỆN TỬ</h1>
+    <div class="subtitle">CHỦ TỊCH HỒ CHÍ MINH</div>
+  </header>
+
+  <section class="intro">
+    <h2>Học tập và làm theo tư tưởng, đạo đức, phong cách Hồ Chí Minh</h2>
+    <p>
+      Mời thầy cô và các em học sinh lựa chọn sách để tìm hiểu về
+      cuộc đời, sự nghiệp, tư tưởng và tấm gương đạo đức của Chủ tịch Hồ Chí Minh.
+    </p>
+  </section>
+
+  <nav class="navigation">
+    <a href="#sach-cua-bac">Sách của Hồ Chí Minh</a>
+    <a href="#sach-ve-bac">Sách về Hồ Chí Minh</a>
+  </nav>
+
+  <main>
+    <section class="section" id="sach-cua-bac">
+      <div class="section-heading">
+        <h2>SÁCH CỦA HỒ CHÍ MINH</h2>
+      </div>
+      <div class="shelf">
+        <div class="books" id="books-author"></div>
+        <button class="more" id="more-author" type="button" hidden>
+          Xem tất cả
+        </button>
+      </div>
+    </section>
+
+    <section class="section" id="sach-ve-bac">
+      <div class="section-heading">
+        <h2>SÁCH VỀ HỒ CHÍ MINH</h2>
+      </div>
+      <div class="shelf">
+        <div class="books" id="books-about"></div>
+        <button class="more" id="more-about" type="button" hidden>
+          Xem tất cả
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <p class="note">
+    Những bìa chưa có ảnh thật hiện chỉ là hình minh họa.
+    Chỉ sử dụng sách và tài liệu có nguồn hợp pháp, phù hợp với học sinh.
+  </p>
+
+  <footer>
+    TỦ SÁCH ĐIỆN TỬ — TRƯỜNG TIỂU HỌC LÊ HỒNG PHONG
+  </footer>
+
+  <script>
+    /*
+      CÁCH THÊM SÁCH:
+      - category: "author" nếu là tác phẩm của Bác.
+      - category: "about" nếu là sách viết về Bác.
+      - cover: đường dẫn ảnh trong thư mục covers.
+      - pdf: đường dẫn sách trong thư mục pdf.
+      - Nếu chưa có ảnh hoặc PDF, để chuỗi rỗng "".
+    */
+
+    const books = [
+      {
+        title: "Di chúc Chủ tịch Hồ Chí Minh",
+        category: "author",
+        cover: "covers/Di chúc của HCM.jpg",
+        pdf: "pdf/c2d1fd18fc10cd3ca1af35beaf6b0090DCCCTHCM.pdf",
+        color: "orange",
+        coverTitle: "DI CHÚC"
+      },
+      {
+        title: "Đường Kách Mệnh",
+        category: "author",
+        cover: "covers/Duongcachmenh.jpg",
+        pdf: "pdf/Đường cách mệnh.pdf",
+        color: "green",
+        coverTitle: "ĐƯỜNG KÁCH MỆNH"
+      },
+      {
+        title: "HỒ CHÍ MINH TOÀN TẬP - TẬP 1",
+        category: "author",
+        cover: "covers/Hồ Chí Minh Toàn tập - Tập 1.jpg",
+        pdf: "pdf/Hồ Chí Minh Toàn tập - Tập 1.pdf",
+        color: "green",
+        coverTitle: "HỒ CHÍ MINH TOÀN TẬP - TẬP 1"
+      },
+      {
+        title: "HỒ CHÍ MINH TOÀN TẬP - TẬP 2",
+        category: "author",
+        cover: "covers/Hồ Chí Minh Toàn tập - Tập 2.jpg",
+        pdf: "pdf/Hồ Chí Minh Toàn tập - Tập 2.pdf",
+        color: "green",
+        coverTitle: "HỒ CHÍ MINH TOÀN TẬP - TẬP 2"
+      },
+      {
+        title: "HỒ CHÍ MINH TOÀN TẬP - TẬP 3",
+        category: "author",
+        cover: "covers/Hồ Chí Minh Toàn tập - Tập 3.jpg",
+        pdf: "pdf/Hồ Chí Minh Toàn tập - Tập 3.pdf",
+        color: "green",
+        coverTitle: "HỒ CHÍ MINH TOÀN TẬP - TẬP 3"
+      },
+       {
+        title: "HỒ CHÍ MINH TOÀN TẬP - TẬP 4",
+        category: "author",
+        cover: "covers/Hồ Chí Minh Toàn tập - Tập 4.jpg",
+        pdf: "pdf/Hồ Chí Minh Toàn tập - Tập 4.pdf",
+        color: "green",
+        coverTitle: "HỒ CHÍ MINH TOÀN TẬP - TẬP 4"
+      },
+       {
+        title: "HỒ CHÍ MINH TOÀN TẬP - TẬP 5",
+        category: "author",
+        cover: "covers/Hồ Chí Minh Toàn tập - Tập 5.jpg",
+        pdf: "pdf/Hồ Chí Minh Toàn tập - Tập 5.pdf",
+        color: "green",
+        coverTitle: "HỒ CHÍ MINH TOÀN TẬP - TẬP 5"
+      },
+      {
+        title: "Truyện kể về Bác Hồ",
+        category: "about",
+        cover: "covers/Truyện kể về Bác Hồ.jpg",
+        pdf: "pdf/Truyện kể về Bác Hồ.pdf",
+        color: "pink",
+        coverTitle: "TRUYỆN KỂ VỀ BÁC HỒ"
+      },
+       {
+        title: "HỒ CHÍ MINH TOÀN TẬP - TẬP 6",
+        category: "author",
+        cover: "covers/Hồ Chí Minh Toàn tập - Tập 6.jpg",
+        pdf: "pdf/Hồ Chí Minh Toàn tập - Tập 6.pdf",
+        color: "green",
+        coverTitle: "HỒ CHÍ MINH TOÀN TẬP - TẬP 6"
+      },
+       {
+        title: "HỒ CHÍ MINH TOÀN TẬP - TẬP 7",
+        category: "author",
+        cover: "covers/Hồ Chí Minh Toàn tập - Tập 7.jpg",
+        pdf: "pdf/Hồ Chí Minh Toàn tập - Tập 7.pdf",
+        color: "green",
+        coverTitle: "HỒ CHÍ MINH TOÀN TẬP - TẬP 7"
+      },
+       {
+        title: "HỒ CHÍ MINH TOÀN TẬP - TẬP 8",
+        category: "author",
+        cover: "covers/Hồ Chí Minh Toàn tập - Tập 8.jpg",
+        pdf: "pdf/Hồ Chí Minh Toàn tập - Tập 8.pdf",
+        color: "green",
+        coverTitle: "HỒ CHÍ MINH TOÀN TẬP - TẬP 8"
+      },
+      {
+        title: "CHUYỆN THƯỜNG NGÀY CỦA BÁC HỒ",
+        category: "about",
+        cover: "covers/Chuyện thường ngày của Bác.jpg",
+        pdf: "pdf/Chuyện thường ngày của Bác Hồ.pdf",
+        color: "cream",
+        coverTitle: "CHUYỆN THƯỜNG NGÀY CỦA BÁC HỒ"
+      },
+      {
+        title: "GIỮ YÊN GIẤC NGỦ CỦA BÁC HỒ",
+        category: "about",
+        cover: "covers/Giuyen giac ngu cua Nguoi.jpg",
+        pdf: "pdf/Giữ yên giấc ngủ cua Người.pdf",
+        color: "purple",
+        coverTitle: "GIỮ YÊN GIẤC NGỦ CỦA BÁC HỒ"
+      },
+      {
+        title: "THẦY GIÁO NGUYỄN TẤT THÀNH VỚI MÁI TRƯỜNG DỤC THANH",
+        category: "about",
+        cover: "covers/Thầy giáo Nguyễn Tất Thành với mái trường Dục Thanh.jpg",
+        pdf: "pdf/Thầy giáo Nguyễn Tất Thành với mái trường Dục Thanh.pdf",
+        color: "green",
+        coverTitle: "THẦY GIÁO NGUYỄN TẤT THÀNH VỚI MÁI TRƯỜNG DỤC THANH"
+      },
+      {
+        title: "HỒ CHÍ MINH BIỂU TƯỢNG CỦA HOÀ BÌNH VÀ HỮU NGHỊ GIỮA NHÂN DÂN TOÀN THẾ GIỚI",
+        category: "about",
+        cover: "covers/Hồ Chí Minh biểu tượng của hòa bình và hữu nghị giữa Nhân dân toàn thế giới.jpg",
+        pdf: "pdf/Hồ Chí Minh biểu tượng của hòa bình và hữu nghị giữa Nhân dân toàn thế giới.pdf",
+        color: "blue",
+        coverTitle: "HỒ CHÍ MINH BIỂU TƯỢNG CỦA HOÀ BÌNH VÀ HỮU NGHỊ GIỮA NHÂN DÂN TOÀN THẾ GIỚI"
+      },
+      {
+        title: "MỘT GIỜ VỚI ĐỒNG CHÍ HỒ CHÍ MINH",
+        category: "about",
+        cover: "covers/Một giờ với HCM.jpg",
+        pdf: "pdf/MỘT GIỜ VỚI ĐỒNG CHÍ HỒ CHÍ MINH.pdf",
+        color: "cream",
+        coverTitle: "MỘT GIỜ VỚI ĐỒNG CHÍ HỒ CHÍ MINH"
+      },
+      {
+        title: "NHỮNG TẤM GƯƠNG BÌNH DỊ MÀ CAO QUÝ TRONG HỌC TẬP VÀ LÀM THEO TẤM GƯƠNG, ĐẠO ĐỨC, PHONG CÁCH HỒ CHÍ MINH NĂM 2019",
+        category: "about",
+        cover: "covers/Những tấm gương bình dị mà cao quý.jpg",
+        pdf: "pdf/Những tấm gương bình dị mà cao quý trong học tập và làm theo tấm gương, đạo đức, phong cách Hồ Chí Minh năm 2019.pdf",
+        color: "pink",
+        coverTitle: "NHỮNG TẤM GƯƠNG BÌNH DỊ MÀ CAO QUÝ TRONG HỌC TẬP VÀ LÀM THEO TẤM GƯƠNG, ĐẠO ĐỨC, PHONG CÁCH HỒ CHÍ MINH NĂM 2019"
+      },
+      {
+        title: "GIỮ YÊN GIẤC NGỦ CỦA NGƯỜI",
+        category: "about",
+        cover: "covers/Giuyen giac ngu cua Nguoi.jpg",
+        pdf: "pdf/Giữ yên giấc ngủ cua Người.pdf",
+        color: "pink",
+        coverTitle: "GIỮ YÊN GIẤC NGỦ CỦA NGƯỜI"
+      }
+    ];
+
+    function createBook(book) {
+      const article = document.createElement("article");
+      article.className = "book";
+
+      const cover = document.createElement("div");
+      cover.className = "cover";
+
+      if (book.cover) {
+        const img = document.createElement("img");
+        img.src = book.cover;
+        img.alt = "Bìa sách " + book.title;
+
+        img.onerror = function () {
+          cover.innerHTML = "";
+          cover.appendChild(createPlaceholder(book));
+        };
+
+        cover.appendChild(img);
+      } else {
+        cover.appendChild(createPlaceholder(book));
+      }
+
+      const title = document.createElement("h3");
+      title.textContent = book.title;
+
+      let link;
+      if (book.pdf) {
+        link = document.createElement("a");
+        link.className = "read";
+        link.href = book.pdf;
+        link.target = "_blank";
+        link.rel = "noopener";
+        link.textContent = "Đọc sách";
+        link.setAttribute("aria-label", "Đọc sách " + book.title);
+      } else {
+        link = document.createElement("span");
+        link.className = "read disabled";
+        link.textContent = "Chưa cập nhật PDF";
+        link.title = "Hãy tải PDF lên GitHub rồi cập nhật đường dẫn trong danh sách sách.";
+      }
+
+      article.append(cover, title, link);
+      return article;
+    }
+
+    function createPlaceholder(book) {
+      const placeholder = document.createElement("div");
+      placeholder.className = "placeholder " + (book.color || "cream");
+
+      const top = document.createElement("div");
+      top.className = "small";
+      top.textContent = "TỦ SÁCH HỒ CHÍ MINH";
+
+      const title = document.createElement("div");
+      title.className = "title";
+      title.textContent = book.coverTitle || book.title;
+
+      const seal = document.createElement("div");
+      seal.className = "seal";
+      seal.textContent = "✿";
+
+      const bottom = document.createElement("div");
+      bottom.className = "small";
+      bottom.textContent = "TRƯỜNG TIỂU HỌC LÊ HỒNG PHONG";
+
+      placeholder.append(top, title, seal, bottom);
+      return placeholder;
+    }
+
+    function setupSection(category, containerId, buttonId) {
+      const container = document.getElementById(containerId);
+      const button = document.getElementById(buttonId);
+      const sectionBooks = books.filter(book => book.category === category);
+      const initialCount = 4;
+      let expanded = false;
+
+      function render() {
+        container.replaceChildren();
+
+        const visibleBooks = expanded
+          ? sectionBooks
+          : sectionBooks.slice(0, initialCount);
+
+        visibleBooks.forEach(book => {
+          container.appendChild(createBook(book));
+        });
+
+        button.hidden = sectionBooks.length <= initialCount;
+        button.textContent = expanded ? "Thu gọn" : "Xem tất cả";
+      }
+
+      button.addEventListener("click", function () {
+        expanded = !expanded;
+        render();
+      });
+
+      render();
+    }
+
+    setupSection("author", "books-author", "more-author");
+    setupSection("about", "books-about", "more-about");
+  </script>
+</body>
+</html>
